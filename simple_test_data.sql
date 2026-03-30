@@ -1,0 +1,1 @@
+INSERT INTO information (title, content, category, disability_types) VALUES ('Autism Education Guide', 'This article introduces educational methods for autistic children.', 'Education', '["Autism"]');

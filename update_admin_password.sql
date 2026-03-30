@@ -1,0 +1,1 @@
+update user set password = '$2a$10$4S7NQsMw1OJAChTH35VOLeoq2KbJJaQvhEvKS8UeQVsPgKPRzHI56' where username = 'admin';

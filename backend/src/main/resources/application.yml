@@ -1,0 +1,64 @@
+server:
+  port: 8081
+  servlet:
+    context-path: /
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+  tomcat:
+    uri-encoding: UTF-8
+
+spring:
+  # 允许循环依赖
+  main:
+    allow-circular-references: true
+  # 数据库配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/special_children_volunteer?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+  # JSON序列化配置
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+
+# MyBatis Plus配置
+mybatis-plus:
+  configuration:
+    # 日志输出
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    # 日志级别：DEBUG
+    log-level: debug
+    # 全局类型处理器
+    type-handlers-package: com.baomidou.mybatisplus.extension.handlers
+  global-config:
+    db-config:
+      # 主键策略：自增
+      id-type: auto
+  # 映射文件路径
+  mapper-locations: classpath*:/mapper/**/*.xml
+
+# 微信小程序配置
+wechat:
+  appid: wx84d225588fef6f8d  # 微信小程序AppID
+  secret: 3625a91e093f074974d8ad5add138a0d  # 微信小程序AppSecret
+
+# JWT配置
+jwt:
+  secret: your-jwt-secret-key-for-development-only123456789012345678901234567890  # JWT密钥
+  expiration: 86400000  # JWT过期时间（毫秒），默认24小时
+
+# 文件上传配置
+file:
+  upload:
+    path: d:/wu/wxapp/backend/uploads/  # 文件上传路径（绝对路径）
+  access:
+    url: http://localhost:8081/uploads/  # 文件访问URL前缀
+
+# Web后台认证配置
+auth:
+  web:
+    invite-codes: ${AUTH_WEB_INVITE_CODES:}
+    default-register-role: ${AUTH_WEB_DEFAULT_REGISTER_ROLE:EDITOR}
